@@ -395,8 +395,8 @@
           </div>
 
           <figure class="bench-photo">
-            <img src="vfd-bench.jpg" alt="Bench validation of the VFD inverter — three-phase bridge, STM32 Blackpill, and Fluke multimeter reading 110.96V">
-            <figcaption class="mono">BENCH VALIDATION — six-switch bridge, STM32 Blackpill control, Fluke reading 110.96V on the rectified DC bus</figcaption>
+            <img src="vfd-bench.jpg" alt="Bench validation of the VFD inverter — three-phase bridge, STM32 Blackpill, and Fluke multimeter reading 110.96 V AC">
+            <figcaption class="mono">BENCH VALIDATION — six-switch bridge, STM32 Blackpill control, Fluke reading 110.96 V AC during testing</figcaption>
           </figure>
 
           <div class="stage">
@@ -659,7 +659,7 @@
           </div>
           <div class="stage">
             <div class="stage-label">Results: Current &amp; Frequency</div>
-            <div class="stage-text">A circuit-coupled simulation (1V source, 100mΩ series resistance) drove the 10-turn coil to 9.3A structurally — well above Bendix's 1.5A nominal spec — and the flux simulation confirmed the core stayed far from saturation at that operating current. Higher-inductance configurations pushed the resonant frequency lower: ~9.5MHz at 10 turns vs ~2MHz at 35 turns, a direct trade-off to weigh against Bendix's frequency requirements.</div>
+            <div class="stage-text">A circuit-coupled simulation (1V source, 100mΩ series resistance) showed current falling as inductance rises. The flux simulation indicated the core stays far from saturation at Bendix's 1.5A nominal current. Higher-inductance configurations pushed the resonant frequency lower: ~9.5MHz at 10 turns vs ~2MHz at 35 turns, a direct trade-off to weigh against Bendix's frequency requirements.</div>
           </div>
           <div class="stage">
             <div class="stage-label">Recommendations</div>
@@ -669,7 +669,7 @@
             <div><div class="spec-k">Core (baseline)</div><div class="spec-v">Alloy Powder, µr=1000</div></div>
             <div><div class="spec-k">Inductance Range</div><div class="spec-v">0.28 – 5.76 mH</div></div>
             <div><div class="spec-k">Target Current</div><div class="spec-v">1.5 A nominal</div></div>
-            <div><div class="spec-k">Sim. Current Capacity</div><div class="spec-v">9.3 A</div></div>
+            <div><div class="spec-k">Resonant Freq.</div><div class="spec-v">~2 – 9.5 MHz</div></div>
           </div>
           <a class="btn btn-ghost report-btn" href="report-bendix.pdf" target="_blank">View Full Technical Report (PDF) ↗</a>
         </div>
@@ -683,12 +683,12 @@
         <span class="project-name">AgroNode — Multi-Protocol IoT Sensor Node</span>
         <span class="project-tags">
           <span class="tag">ESP32-S3</span>
-          <span class="tag">LoRa / RF</span>
+          <span class="tag">915 MHz RF</span>
           <span class="tag">IoT</span>
         </span>
         <span class="project-chevron">+</span>
       </div>
-      <div class="project-plain">In plain terms: built a field sensor box for farms that talks to the cloud three different ways, so it never fully loses connection — and when one of those ways badly underperformed, figured out exactly why with the math, not guesswork.</div>
+      <div class="project-plain">In plain terms: built a field sensor box for farms that talks to the cloud three different ways, so it never fully loses connection — including an honest account of the radio link that badly underperformed.</div>
       <div class="project-body">
         <div class="project-body-inner">
           <div class="pipeline">
@@ -704,11 +704,11 @@
           </div>
           <div class="stage">
             <div class="stage-label">Design</div>
-            <div class="stage-text">A two-node architecture (transmitter + receiver) around the Seeed XIAO ESP32-S3, with three parallel wireless channels chosen for different range/connectivity scenarios: ESP-NOW for short-range peer-to-peer, LoRa at 915MHz for long range, and 2G/GPRS as a cloud-uplink fallback. A single byte-identical 71-byte payload struct is transmitted across all three, and AES-128 encryption is applied at the ESP-NOW and LoRa layers.</div>
+            <div class="stage-text">A two-node architecture (transmitter + receiver) around the Seeed XIAO ESP32-S3, with three parallel wireless channels chosen for different range/connectivity scenarios: ESP-NOW for short-range peer-to-peer, an RFM69HW 915MHz radio for long range, and 2G/GPRS as a cloud-uplink fallback. A single byte-identical 71-byte payload struct is transmitted across all three, and AES-128 encryption is applied at the ESP-NOW and 915MHz radio layers.</div>
           </div>
           <div class="stage">
             <div class="stage-label">Hardware</div>
-            <div class="stage-text">Custom two-layer KiCad PCB integrating a BME280 (temp/humidity/pressure), BH1750 light sensor, BNO085 9-DoF IMU for tamper detection, INA219 power monitor, RCWL-9200 ultrasonic sensor, NEO-6M GPS, RFM69HW LoRa radio, SIM800L 2G module, capacitive soil moisture sensor, OLED display, and an OV2640 camera running an on-device Edge Impulse classifier for intruder detection.</div>
+            <div class="stage-text">Custom two-layer KiCad PCB integrating a BME280 (temp/humidity/pressure), BH1750 light sensor, BNO085 9-DoF IMU for tamper detection, INA219 power monitor, RCWL-9200 ultrasonic sensor, NEO-6M GPS, RFM69HW 915MHz radio, SIM800L 2G module, capacitive soil moisture sensor, OLED display, and an OV2640 camera running an on-device Edge Impulse classifier for intruder detection.</div>
           </div>
           <div class="stage">
             <div class="stage-label">Software</div>
@@ -716,19 +716,20 @@
           </div>
           <div class="stage">
             <div class="stage-label">Results</div>
-            <div class="stage-text">ESP-NOW hit 100% packet delivery at 15m (vs. a 90% target) with sub-5ms latency. Cellular uplink reliably delivered all 11 variables to the Ubidots dashboard, including GPS rendered as a live map pin. LoRa, however, only achieved reliable delivery to ~1m — badly missing its 100m target.</div>
+            <div class="stage-text">ESP-NOW hit 100% packet delivery at 15m (vs. a 90% target) with sub-5ms latency. Cellular uplink reliably delivered all 11 variables to the Ubidots dashboard, including GPS rendered as a live map pin. The 915MHz radio link, however, only achieved reliable delivery to ~1m — badly missing its 100m target.</div>
           </div>
           <div class="stage">
             <div class="stage-label">Diagnosis &amp; Learnings</div>
-            <div class="stage-text">Rather than leaving the LoRa failure unexplained, the team used the Friis transmission equation and reflection-coefficient math to show the untuned default whip antenna caused ~20dB of mismatch loss — collapsing the theoretical 3.2km range down to the ~1m measured in the lab. That root-cause diagnosis, not just the failure itself, is the most valuable part of the project: it turns a disappointing result into a specific, quantified fix (a tuned λ/4 monopole) for the next hardware revision.</div>
+            <div class="stage-text">The team first attributed the 915MHz range failure to the untuned whip antenna. A later review found that the link-budget calculation behind that explanation was wrong: mismatch losses of the estimated size cannot by themselves explain a ~1m range, so the root cause is still open. Next checks: module frequency variant and antenna, radio configuration (bit rate, deviation, receive bandwidth), supply stability during transmit, and logged RSSI versus distance. Lesson: sanity-check the numbers before accepting an explanation.</div>
           </div>
           <div class="specs">
-            <div><div class="spec-k">Channels</div><div class="spec-v">ESP-NOW / LoRa / 2G</div></div>
+            <div><div class="spec-k">Channels</div><div class="spec-v">ESP-NOW / 915MHz / 2G</div></div>
             <div><div class="spec-k">ESP-NOW PDR</div><div class="spec-v">100% @ 15m</div></div>
             <div><div class="spec-k">Payload</div><div class="spec-v">71 bytes</div></div>
             <div><div class="spec-k">Encryption</div><div class="spec-v">AES-128</div></div>
           </div>
           <a class="btn btn-ghost report-btn" href="report-agronode.pdf" target="_blank">View Full Technical Paper (PDF) ↗</a>
+          <div class="todo-banner">Correction: the paper calls the RFM69HW radio "LoRa" (it is an FSK/OOK transceiver), and its link-budget and antenna-mismatch analysis is incorrect.</div>
         </div>
       </div>
     </div>
@@ -773,15 +774,16 @@
           </div>
           <div class="stage">
             <div class="stage-label">Financial Viability</div>
-            <div class="stage-text">Estimated CapEx of $1,250,000 MXN (the LFP battery bank alone is 46% of that) cuts annual OpEx from $230,000 MXN (diesel, maintenance, low-power-factor penalties) to $45,000 MXN — a simple payback of 6.75 years and a projected 15-year IRR of 14.2%, beating Mexico's reference TIIE rate. Applying available FIDE/FIRA/SADER green subsidies (up to 40% non-reimbursable) drops net CapEx to $750,000 MXN and payback to 4.05 years.</div>
+            <div class="stage-text">Estimated CapEx of $1,250,000 MXN (the LFP battery bank alone is 46% of that) cuts annual OpEx from $230,000 MXN (diesel, maintenance, low-power-factor penalties) to $45,000 MXN — a simple payback of 6.75 years and a 15-year IRR of about 12% (assuming constant annual savings), beating Mexico's reference TIIE rate. Applying available FIDE/FIRA/SADER green subsidies (up to 40% non-reimbursable) drops net CapEx to $750,000 MXN and payback to 4.05 years.</div>
           </div>
           <div class="specs">
             <div><div class="spec-k">PV Array</div><div class="spec-v">42.93 kWp</div></div>
             <div><div class="spec-k">BESS</div><div class="spec-v">91.98 kWh LFP</div></div>
             <div><div class="spec-k">Payback</div><div class="spec-v">6.75 yr (4.05 w/ subsidy)</div></div>
-            <div><div class="spec-k">15-yr IRR</div><div class="spec-v">14.2%</div></div>
+            <div><div class="spec-k">15-yr IRR</div><div class="spec-v">~12%</div></div>
           </div>
           <a class="btn btn-ghost report-btn" href="report-sonora-bess.pdf" target="_blank">View Full Technical Paper (PDF) ↗</a>
+          <div class="todo-banner">Correction: the paper states a 14.2% IRR; with its CapEx and constant savings, the 15-year IRR is about 12%.</div>
         </div>
       </div>
     </div>
