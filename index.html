@@ -347,10 +347,115 @@
       <div class="sec-note">Each entry documents the full path: problem → objective → design → hardware → software → PCB → test → results.</div>
     </div>
 
-    <!-- PROJECT 1: INVERTER -->
+    <!-- ANALOG IC: OTAs -->
     <div class="project open">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
         <span class="project-id mono">P.01</span>
+        <span class="project-name">Folded-Cascode OTA — Analog IC Design</span>
+        <span class="project-tags">
+          <span class="tag">Cadence Virtuoso</span>
+          <span class="tag">gm/ID</span>
+          <span class="tag">45 nm PDK</span>
+        </span>
+        <span class="project-chevron">+</span>
+      </div>
+      <div class="project-plain">In plain terms: designed a low-power amplifier at transistor level, then traded chip area against manufacturing margin.</div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="pipeline">
+            <span>OBJECTIVE</span>
+            <span>DESIGN</span>
+            <span>VERIFICATION</span>
+            <span>TRADE-OFF</span>
+            <span>CONTEXT</span>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Objective</div>
+            <div class="stage-text">Folded-cascode OTA in gpdk045 (1.8 V, 10 pF load): supply current below 15 µA, unity-gain frequency above 1 MHz, DC gain above 1000 V/V, 3σ input offset below 1.2 mV, and more than 50% of peak gain at both 0.4 V and 1.4 V output.</div>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Design</div>
+            <div class="stage-text">PMOS input pair, NMOS folding mirror and cascodes, PMOS cascode-mirror load. Every device sized with the gm/ID method.</div>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Verification</div>
+            <div class="stage-text">Spectre DC, AC and dcmatch analyses at nominal conditions (schematic level). Hand calculations agreed with simulation: unity-gain frequency within 0.9%, DC gain within 0.4%, 3σ offset within 3.1%.</div>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Trade-off</div>
+            <div class="stage-text">The final version has 45% less gate area than my first of three compared versions, but keeps only 3% offset margin (against 20% for the larger one). A larger version is the lower-risk choice if yield matters more than cost.</div>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Context</div>
+            <div class="stage-text">Individual academic project, 2026.</div>
+          </div>
+          <div class="specs">
+            <div><div class="spec-k">DC Gain</div><div class="spec-v">1317 V/V</div></div>
+            <div><div class="spec-k">Unity Gain</div><div class="spec-v">1.172 MHz</div></div>
+            <div><div class="spec-k">Phase Margin</div><div class="spec-v">80.7°</div></div>
+            <div><div class="spec-k">Supply Current</div><div class="spec-v">12.94 µA</div></div>
+            <div><div class="spec-k">3σ Offset</div><div class="spec-v">1.163 mV</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
+        <span class="project-id mono">P.02</span>
+        <span class="project-name">Telescopic Cascode OTA — Analog IC Design</span>
+        <span class="project-tags">
+          <span class="tag">Cadence Virtuoso</span>
+          <span class="tag">Spectre</span>
+          <span class="tag">gm/ID</span>
+        </span>
+        <span class="project-chevron">+</span>
+      </div>
+      <div class="project-plain">In plain terms: built a high-gain, fast amplifier that runs on about 32 microwatts.</div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="pipeline">
+            <span>OBJECTIVE</span>
+            <span>DESIGN</span>
+            <span>DEBUGGING</span>
+            <span>VERIFICATION</span>
+            <span>CONTEXT</span>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Objective</div>
+            <div class="stage-text">Meet at least 75 dB DC gain, 10 MHz unity-gain bandwidth and 1 kHz 3-dB frequency from a supply of 1.8 V or less, with a 1 pF load.</div>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Design</div>
+            <div class="stage-text">Single-stage telescopic cascode with a wide-swing PMOS cascode-mirror load and the whole bias network derived from one 1 µA reference. Chosen over a folded cascode because all branch current contributes to gm, and no compensation is needed.</div>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Debugging</div>
+            <div class="stage-text">The first bias sizing left the mirror devices at the edge of triode (about 69 dB gain by hand estimate). Lengthening one bias diode restored headroom.</div>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Verification</div>
+            <div class="stage-text">Spectre simulation at the typical corner, 27 °C (schematic level).</div>
+          </div>
+          <div class="stage">
+            <div class="stage-label">Context</div>
+            <div class="stage-text">Individual academic project, 2026.</div>
+          </div>
+          <div class="specs">
+            <div><div class="spec-k">DC Gain</div><div class="spec-v">79.05 dB</div></div>
+            <div><div class="spec-k">Unity-Gain BW</div><div class="spec-v">20.38 MHz</div></div>
+            <div><div class="spec-k">3-dB Freq.</div><div class="spec-v">2.297 kHz</div></div>
+            <div><div class="spec-k">Supply Current</div><div class="spec-v">17.9 µA</div></div>
+            <div><div class="spec-k">Power</div><div class="spec-v">32.2 µW</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 1: INVERTER -->
+    <div class="project">
+      <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
+        <span class="project-id mono">P.03</span>
         <span class="project-name">Single-Phase to Three-Phase Inverter (Motor Drive)</span>
         <span class="project-tags">
           <span class="tag">VFD / V-f Control</span>
@@ -417,7 +522,7 @@
     <!-- PROJECT 2: CARRIER SHIELD -->
     <div class="project">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
-        <span class="project-id mono">P.02</span>
+        <span class="project-id mono">P.04</span>
         <span class="project-name">STM32H563ZI Test Shield — Carrier</span>
         <span class="project-tags">
           <span class="tag">STM32</span>
@@ -466,7 +571,7 @@
     <!-- PROJECT 3: ROBORREGOS BMS -->
     <div class="project">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
-        <span class="project-id mono">P.03</span>
+        <span class="project-id mono">P.05</span>
         <span class="project-name">1200W Power Distribution &amp; BMS — RoBorregos</span>
         <span class="project-tags">
           <span class="tag">BMS</span>
@@ -516,7 +621,7 @@
     <!-- PROJECT 4: DIRAM PID -->
     <div class="project">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
-        <span class="project-id mono">P.04</span>
+        <span class="project-id mono">P.06</span>
         <span class="project-name">DC Motor Position Control — DIRAM</span>
         <span class="project-tags">
           <span class="tag">PID / PI</span>
@@ -569,7 +674,7 @@
     <!-- PROJECT 5: OPMOBILITY -->
     <div class="project">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
-        <span class="project-id mono">P.05</span>
+        <span class="project-id mono">P.07</span>
         <span class="project-name">ECU Diagnostic Prototype for Automotive Lighting — OPmobility Challenge 2025</span>
         <span class="project-tags">
           <span class="tag">ATmega328P</span>
@@ -626,7 +731,7 @@
     <!-- PROJECT 6: BENDIX INDUCTOR -->
     <div class="project">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
-        <span class="project-id mono">P.06</span>
+        <span class="project-id mono">P.08</span>
         <span class="project-name">Custom Toroidal Inductor Design — Bendix</span>
         <span class="project-tags">
           <span class="tag">COMSOL</span>
@@ -679,7 +784,7 @@
     <!-- PROJECT 7: AGRONODE IoT -->
     <div class="project">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
-        <span class="project-id mono">P.07</span>
+        <span class="project-id mono">P.09</span>
         <span class="project-name">AgroNode — Multi-Protocol IoT Sensor Node</span>
         <span class="project-tags">
           <span class="tag">ESP32-S3</span>
@@ -737,7 +842,7 @@
     <!-- PROJECT 8: SONORA BESS MICROGRID -->
     <div class="project">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
-        <span class="project-id mono">P.08</span>
+        <span class="project-id mono">P.10</span>
         <span class="project-name">Hybrid PV Pumping Microgrid + BESS — Sonora Agriculture</span>
         <span class="project-tags">
           <span class="tag">BESS</span>
@@ -791,7 +896,7 @@
     <!-- PROJECT 9: ROVER VIO -->
     <div class="project">
       <div class="project-top" onclick="this.parentElement.classList.toggle('open')">
-        <span class="project-id mono">P.09</span>
+        <span class="project-id mono">P.11</span>
         <span class="project-name">Visual-Inertial Odometry Rover — 2D Positioning</span>
         <span class="project-tags">
           <span class="tag">EKF / Sensor Fusion</span>
@@ -887,12 +992,12 @@
       <div class="card">
         <div class="card-icon mono">[IND]</div>
         <h3>Custom Inductor — Bendix (COMSOL)</h3>
-        <p>See Project P.06 above — full parametric study of turns, wire gauge, and core material for a toroidal inductor meeting Bendix's current and inductance specs.</p>
+        <p>See Project P.08 above — full parametric study of turns, wire gauge, and core material for a toroidal inductor meeting Bendix's current and inductance specs.</p>
       </div>
       <div class="card">
         <div class="card-icon mono">[INV]</div>
         <h3>3-Phase Motor Inverter</h3>
-        <p>See Project P.01 above — a single-phase to three-phase inverter built this semester, the most direct power-electronics case study on this site so far.</p>
+        <p>See Project P.03 above — a single-phase to three-phase inverter built this semester, the most direct power-electronics case study on this site so far.</p>
       </div>
       <div class="card">
         <div class="card-icon mono">[LAB]</div>
@@ -902,7 +1007,7 @@
       <div class="card">
         <div class="card-icon mono">[BESS]</div>
         <h3>Hybrid PV + BESS Microgrid — Sonora</h3>
-        <p>See Project P.08 above — full techno-economic design of a solar-plus-battery pumping microgrid, from VFD/MPPT sizing to payback and IRR.</p>
+        <p>See Project P.10 above — full techno-economic design of a solar-plus-battery pumping microgrid, from VFD/MPPT sizing to payback and IRR.</p>
       </div>
     </div>
   </div>
